@@ -1,0 +1,10 @@
+export type Risk = 'low'|'medium'|'high'
+export type RetryPolicy = { max_attempts: number; backoff_seconds: number }
+export type Guard = { precondition?: string; postcondition?: string }
+export type Step = { id: string; title: string; use: 'http.request'|'file.write'|'slack.webhook'|'email.send'|'ssh.run'|'browser.playwright'; params: Record<string,any>; risk: Risk; retry: RetryPolicy; guard: Guard; continue_on_error: boolean }
+export type Plan = { version: 'v1'; name: string; description: string; steps: Step[] }
+export type CompileResponse = { plan: Plan; warnings: string[] }
+export type ValidateResponse = { valid: boolean; errors: string[] }
+export type LogEntry = { ts: number; level: 'info'|'warn'|'error'; message: string; data?: Record<string,any> }
+export type Patch = { note: string; before_plan?: Plan; after_plan?: Plan; applied_at_ts?: number }
+export type ExecuteResult = { success: boolean; dry_run: boolean; logs: LogEntry[]; outputs: Record<string,any>; healed: boolean; patches: Patch[]; approvals_required: boolean; approval_key?: string|null }

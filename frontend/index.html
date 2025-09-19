@@ -1,0 +1,13 @@
+
+<!doctype html> <html> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>EAOS</title></head> <body class="min-h-screen"> <div id="root"></div> <script type="module" src="/src/main.tsx"></script> </body> </html> EOF
+
+wfile "$PROJECT/frontend/src/styles.css" <<'EOF'
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { color-scheme: light dark; }
+body { @apply bg-zinc-950 text-zinc-100; }
+.card { @apply bg-zinc-900 border border-zinc-800 rounded-2xl p-4 shadow; }
+.btn { @apply inline-flex items-center justify-center px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50; }
+.input { @apply w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-600; }
+.textarea { @apply w-full min-h-[120px] rounded-lg bg-zinc-900 border border-zinc-800 p-3 outline-none focus:ring-2 focus:ring-indigo-600; }
+.code { @apply font-mono text-sm whitespace-pre; }
+.pill { @apply text-xs px-2 py-0.5 rounded-full border; }
